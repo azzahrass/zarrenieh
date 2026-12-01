@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarre Creative | Jasa Edit Video TikTok, Reels & Shorts Profesional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            50: '#fff0f7',
+                            100: '#ffe3f1',
+                            200: '#ffc6e4',
+                            300: '#ff98cd',
+                            400: '#ff57ad',
+                            500: '#ff1e8e',
+                            600: '#e60073',
+                            700: '#c4005f',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 10px 30px -5px rgba(255, 30, 142, 0.35)',
+                        'neon-lg': '0 20px 40px -10px rgba(255, 30, 142, 0.45)',
+                        'soft': '0 10px 40px -15px rgba(15, 23, 42, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Minimalist Grid Background */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 30, 142, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Glassmorphism Light */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 30, 142, 0.12);
+        }
+
+        /* Neon Gradient Text & Buttons */
+        .text-neon-gradient {
+            background: linear-gradient(135deg, #FF1E8E 0%, #FF57AD 60%, #D9006C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-neon-gradient {
+            background: linear-gradient(135deg, #FF1E8E 0%, #FF47A3 100%);
+        }
+
+        .bg-neon-gradient:hover {
+            background: linear-gradient(135deg, #E60073 0%, #FF1E8E 100%);
+        }
+
+        /* Vertical 9:16 Comparison Slider */
+        .comparison-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .comparison-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            clip-path: inset(0 0 0 50%);
+        }
+
+        .comparison-slider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: #FF1E8E;
+            box-shadow: 0 0 16px rgba(255, 30, 142, 0.9);
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .comparison-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: #FF1E8E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 0 20px rgba(255, 30, 142, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            z-index: 25;
+            cursor: ew-resize;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #FCE7F3;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #FF1E8E;
+            border: 3px solid #FFFFFF;
+            margin-top: -7px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 30, 142, 0.6);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-500 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo: Zarre Creative -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-neon-gradient flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+                        <span class="font-display font-extrabold text-white text-xl tracking-tighter">Z</span>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">
+                            Zarre <span class="text-neon-500">Creative</span>
+                        </span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 -mt-1">
+                            Short-Form Video Studio
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#layanan" class="hover:text-neon-500 transition-colors">Layanan</a>
+                    <a href="#portofolio" class="hover:text-neon-500 transition-colors">Portofolio 9:16</a>
+                    <a href="#paket" class="hover:text-neon-500 transition-colors">Paket & Bundling</a>
+                    <a href="#kalkulator" class="hover:text-neon-500 transition-colors">Kalkulator Harga</a>
+                    <a href="#faq" class="hover:text-neon-500 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Quick WhatsApp CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6285707234604?text=Halo%20Zarre%20Creative%2C%20saya%20tertarik%20jasa%20edit%20video%20TikTok%2FReels."
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neon-gradient text-white text-sm font-semibold shadow-neon hover:shadow-neon-lg transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Order via WA</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:border-neon-300">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-pink-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#layanan" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-neon-50 hover:text-neon-600 font-medium">Layanan</a>
+            <a href="#portofolio" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-neon-50 hover:text-neon-600 font-medium">Portofolio 9:16</a>
+            <a href="#paket" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-neon-50 hover:text-neon-600 font-medium">Paket & Bundling</a>
+            <a href="#kalkulator" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-neon-50 hover:text-neon-600 font-medium">Kalkulator Harga</a>
+            <a href="#faq" class="block px-4 py-3 rounded-xl text-slate-700 hover:bg-neon-50 hover:text-neon-600 font-medium">FAQ</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6285707234604?text=Halo%20Zarre%20Creative%2C%20saya%20tertarik%20jasa%20edit%20video%20TikTok%2FReels."
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-neon-gradient text-white font-semibold shadow-neon">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Order via WA (0857-0723-4604)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-grid-pattern overflow-hidden">
+        <!-- Soft Pink Neon Ambient Blur -->
+        <div class="absolute top-24 left-1/4 w-96 h-96 bg-neon-500/15 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-pink-300/20 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-neon-50 border border-neon-200 text-neon-600 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-neon-500 animate-ping"></span>
+                        <span>Spesialis Video Vertikal • TikTok, Reels & Shorts</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-slate-900">
+                        Bikin Konten TikTok & Reels Lebih <span class="text-neon-gradient">Estetik, Rapi & Siap FYP.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Kirim rekaman mentah Anda ke <strong class="text-slate-900">Zarre Creative</strong>. Kami olah dengan pacing cepat, hook visual kuat, transisi velocity mulus, subtitle estetik, dan color grading bersih tanpa ribet.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#kalkulator" class="w-full sm:w-auto px-7 py-4 rounded-full bg-neon-gradient text-white font-semibold text-base shadow-neon hover:shadow-neon-lg transition-all flex items-center justify-center gap-2">
+                            <span>Hitung Estimasi & Order</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#portofolio" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-neon-50 text-slate-800 border border-slate-200 hover:border-neon-300 font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-neon-500"></i>
+                            <span>Lihat Hasil Editan</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-100 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">9:16</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Format Full HD / 4K</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-neon-500">&lt; 24 Jam</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Opsi Pengerjaan Kilat</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Garansi Revisi Rapi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive 9:16 Phone Comparison Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-[320px] sm:max-w-[340px]">
+                        <!-- Instruction Badge -->
+                        <div class="mb-3 flex items-center justify-center gap-2 text-xs font-semibold text-neon-600 bg-white/90 border border-neon-200 py-1.5 px-4 rounded-full shadow-sm">
+                            <i data-lucide="move-horizontal" class="w-4 h-4 text-neon-500"></i>
+                            <span>Geser garis pink untuk lihat Before vs After</span>
+                        </div>
+
+                        <!-- Phone Mockup Frame -->
+                        <div class="p-3 rounded-[2.5rem] bg-white border-2 border-neon-200 shadow-neon-lg relative">
+                            <div id="hero-comparison" class="comparison-container rounded-[2rem] aspect-[9/16] w-full bg-slate-100">
+                                <!-- BEFORE LAYER (Raw Footage) -->
+                                <div class="w-full h-full relative">
+                                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                                         onerror="this.src='https://placehold.co/540x960/f1f5f9/64748b?text=Raw+Footage+(Before)'"
+                                         alt="Raw Footage Sebelum Edit"
+                                         class="w-full h-full object-cover filter grayscale contrast-75 brightness-95">
+                                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-[11px] font-semibold text-white">
+                                        BEFORE • Raw Clip
+                                    </div>
+                                    <div class="absolute bottom-5 left-4 right-4 text-left">
+                                        <p class="text-xs text-white/80 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-xl inline-block">
+                                            Tanpa color grading & teks hook
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- AFTER LAYER (Zarre Creative Pro Edit) -->
+                                <div id="hero-after-layer" class="comparison-after">
+                                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                                         onerror="this.src='https://placehold.co/540x960/ff1e8e/ffffff?text=Zarre+Creative+Edit+(After)'"
+                                         alt="Hasil Edit Zarre Creative"
+                                         class="w-full h-full object-cover saturate-150 contrast-115 brightness-105">
+                                    
+                                    <!-- Simulated TikTok/Reels Hook & UI Overlay -->
+                                    <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-neon-500 text-[11px] font-bold text-white shadow-neon">
+                                        AFTER • Zarre Edit
+                                    </div>
+
+                                    <!-- Viral Hook Caption Simulation -->
+                                    <div class="absolute top-1/4 left-4 right-4 text-center pointer-events-none">
+                                        <span class="inline-block px-3.5 py-1.5 rounded-xl bg-white/95 text-slate-900 font-display font-extrabold text-sm shadow-lg border border-neon-300">
+                                            3 TRANSISI RAHASIA BIKIN FYP
+                                        </span>
+                                    </div>
+
+                                    <!-- Simulated TikTok Right Icons -->
+                                    <div class="absolute right-3 bottom-16 flex flex-col items-center gap-3 text-white drop-shadow">
+                                        <div class="w-8 h-8 rounded-full bg-neon-500 flex items-center justify-center">
+                                            <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold">142K</span>
+                                        <div class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[10px] font-bold">1.8K</span>
+                                    </div>
+
+                                    <!-- Dynamic Subtitle Simulation -->
+                                    <div class="absolute bottom-5 left-4 right-12">
+                                        <span class="px-2.5 py-1 rounded-lg bg-neon-500 text-white font-display font-bold text-xs uppercase tracking-wide shadow">
+                                            Beat-Sync + Color Pop
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Slider Line & Handle -->
+                                <div id="hero-slider-line" class="comparison-slider-line"></div>
+                                <div id="hero-slider-handle" class="comparison-handle">
+                                    <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG LAYANAN TIKTOK & REELS ==================== -->
+    <section id="layanan" class="py-20 lg:py-28 bg-slate-50/70 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-neon-500 font-bold text-xs uppercase tracking-[0.2em]">Katalog Layanan</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    Gaya Editing Disesuaikan dengan Niche Konten Anda
+                </h2>
+                <p class="text-slate-600 mt-3">
+                    Pilih gaya visual yang paling cocok untuk personal branding, konten affiliate, maupun akun bisnis Anda.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 hover:border-neon-300 shadow-soft hover:shadow-neon transition-all duration-300 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-neon-50 border border-neon-200 flex items-center justify-center text-neon-500 mb-5">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Jedag-Jedug & Beat Sync</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Sinkronisasi potongan klip presisi mengikuti ketukan musik tren TikTok lengkap dengan efek shake halus & flash.
+                        </p>
+                    </div>
+                    <button onclick="selectPresetAndScroll('velocity', '30s')" class="w-full py-2.5 rounded-xl bg-neon-50 hover:bg-neon-500 text-neon-600 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>Pilih Gaya Ini</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 hover:border-neon-300 shadow-soft hover:shadow-neon transition-all duration-300 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-neon-50 border border-neon-200 flex items-center justify-center text-neon-500 mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Velocity & Smooth Transition</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Permainan speed-ramping (slow-mo ke cepat), transisi whip-pan, dan motion blur mulus untuk konten fashion & lifestyle.
+                        </p>
+                    </div>
+                    <button onclick="selectPresetAndScroll('velocity', '30s')" class="w-full py-2.5 rounded-xl bg-neon-50 hover:bg-neon-500 text-neon-600 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>Pilih Gaya Ini</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 hover:border-neon-300 shadow-soft hover:shadow-neon transition-all duration-300 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-neon-50 border border-neon-200 flex items-center justify-center text-neon-500 mb-5">
+                            <i data-lucide="captions" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Viral Hook & Subtitles</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Teks pembuka pemancing perhatian (3 detik pertama), subtitle dinamis per kata, B-roll pendukung, dan sound effects.
+                        </p>
+                    </div>
+                    <button onclick="selectPresetAndScroll('hook', '60s')" class="w-full py-2.5 rounded-xl bg-neon-50 hover:bg-neon-500 text-neon-600 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>Pilih Gaya Ini</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 hover:border-neon-300 shadow-soft hover:shadow-neon transition-all duration-300 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-neon-50 border border-neon-200 flex items-center justify-center text-neon-500 mb-5">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Konten Affiliate & Mini Vlog</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Storytelling review produk yang persuasif, call-to-action keranjang kuning, serta color grading warm/clean aesthetic.
+                        </p>
+                    </div>
+                    <button onclick="selectPresetAndScroll('cinematic', '30s')" class="w-full py-2.5 rounded-xl bg-neon-50 hover:bg-neon-500 text-neon-600 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>Pilih Gaya Ini</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERI PORTOFOLIO VERTIKAL 9:16 ==================== -->
+    <section id="portofolio" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-neon-500 font-bold text-xs uppercase tracking-[0.2em]">Showcase Vertikal 9:16</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                        Portofolio Pilihan Zarre Creative
+                    </h2>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-neon-gradient text-white shadow-neon transition-all">
+                        Semua Karya
+                    </button>
+                    <button data-filter="velocity" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-neon-50 hover:text-neon-600 transition-all">
+                        Velocity / JJ
+                    </button>
+                    <button data-filter="bisnis" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-neon-50 hover:text-neon-600 transition-all">
+                        Konten Bisnis / Affiliate
+                    </button>
+                    <button data-filter="vlog" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-neon-50 hover:text-neon-600 transition-all">
+                        Aesthetic Vlog
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Portofolio 9:16 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="portfolio-grid">
+                <!-- Card 1 -->
+                <div class="portfolio-item group bg-white rounded-3xl p-3 border border-slate-100 hover:border-neon-300 shadow-soft transition-all reveal" data-category="velocity">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/540x960/ffe3f1/ff1e8e?text=Velocity+Fashion+Reels'"
+                             alt="Fashion Transition & Velocity"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-neon-500 text-white text-[11px] font-bold shadow">
+                            Velocity / JJ
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium">
+                            0:18
+                        </span>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <p class="font-display font-bold text-base leading-snug">Outfit Transition & Beat Sync</p>
+                            <p class="text-xs text-slate-200 mt-1">310K Views • Speed Ramp + Glow</p>
+                        </div>
+                        <button onclick="openPreviewModal('Outfit Transition & Beat Sync', 'Velocity / JJ', 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80', 'Editing transisi pergantian outfit mengikuti ketukan bass audio tren TikTok, dilengkapi optical flow smooth slow-motion dan color grading cerah.', 'velocity')"
+                                aria-label="Lihat Detail Karya"
+                                class="absolute inset-0 bg-neon-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white text-neon-500 flex items-center justify-center shadow-lg">
+                                <i data-lucide="expand" class="w-5 h-5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="portfolio-item group bg-white rounded-3xl p-3 border border-slate-100 hover:border-neon-300 shadow-soft transition-all reveal" data-category="bisnis">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/540x960/ffe3f1/ff1e8e?text=Affiliate+Skincare+Hook'"
+                             alt="Review Skincare Affiliate"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold">
+                            Bisnis / Affiliate
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium">
+                            0:45
+                        </span>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <p class="font-display font-bold text-base leading-snug">Review Skincare Viral Hook</p>
+                            <p class="text-xs text-slate-200 mt-1">ROAS 6.2x • Dynamic Subtitles</p>
+                        </div>
+                        <button onclick="openPreviewModal('Review Skincare Viral Hook', 'Konten Bisnis / Affiliate', 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80', 'Struktur video jualan dengan hook masalah kulit di 3 detik pertama, zoom-in tekstur produk, subtitle highlight kata kunci, serta animasi panah keranjang kuning.', 'hook')"
+                                aria-label="Lihat Detail Karya"
+                                class="absolute inset-0 bg-neon-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white text-neon-500 flex items-center justify-center shadow-lg">
+                                <i data-lucide="expand" class="w-5 h-5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="portfolio-item group bg-white rounded-3xl p-3 border border-slate-100 hover:border-neon-300 shadow-soft transition-all reveal" data-category="vlog">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/540x960/ffe3f1/ff1e8e?text=Aesthetic+Cafe+Mini+Vlog'"
+                             alt="Aesthetic Cafe Mini Vlog"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-neon-500 text-white text-[11px] font-bold shadow">
+                            Aesthetic Vlog
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium">
+                            0:32
+                        </span>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <p class="font-display font-bold text-base leading-snug">Cafe Hopping & Silent Vlog</p>
+                            <p class="text-xs text-slate-200 mt-1">Warm Film LUT + ASMR SFX</p>
+                        </div>
+                        <button onclick="openPreviewModal('Cafe Hopping & Silent Vlog', 'Aesthetic Vlog', 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80', 'Mini vlog estetik bergaya Pinterest dengan tipografi minimalis, efek suara ASMR tuang kopi yang jernih, dan color grading creamy warm.', 'cinematic')"
+                                aria-label="Lihat Detail Karya"
+                                class="absolute inset-0 bg-neon-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white text-neon-500 flex items-center justify-center shadow-lg">
+                                <i data-lucide="expand" class="w-5 h-5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="portfolio-item group bg-white rounded-3xl p-3 border border-slate-100 hover:border-neon-300 shadow-soft transition-all reveal" data-category="bisnis">
+                    <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-100">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/540x960/ffe3f1/ff1e8e?text=Edukasi+Personal+Branding'"
+                             alt="Talking Head Edukasi & Personal Branding"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold">
+                            Bisnis / Affiliate
+                        </span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-[11px] font-medium">
+                            0:58
+                        </span>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <p class="font-display font-bold text-base leading-snug">Talking-Head Edukasi Bisnis</p>
+                            <p class="text-xs text-slate-200 mt-1">Auto-Cut Jeda + B-Roll Overlay</p>
+                        </div>
+                        <button onclick="openPreviewModal('Talking-Head Edukasi Bisnis', 'Konten Bisnis / Affiliate', 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80', 'Pemotongan jeda napas (jump-cut) super rapat agar penonton tidak bosan, ditambah pop-up grafik, B-roll relevan, dan subtitle berwarna kontras.', 'hook')"
+                                aria-label="Lihat Detail Karya"
+                                class="absolute inset-0 bg-neon-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-white text-neon-500 flex items-center justify-center shadow-lg">
+                                <i data-lucide="expand" class="w-5 h-5"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PAKET & BUNDLING HARGA ==================== -->
+    <section id="paket" class="py-20 lg:py-28 bg-slate-50/70 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-neon-500 font-bold text-xs uppercase tracking-[0.2em]">Daftar Harga Transparan</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    Paket Satuan & Bundling Kreator
+                </h2>
+                <p class="text-slate-600 mt-3">
+                    Konsisten upload setiap hari tanpa pusing mikirin editing. Pilih satuan atau ambil paket bundling jauh lebih hemat.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                <!-- Paket 1: Basic / Daily -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-4">Basic / Daily</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Clean Cut & Backsound</h3>
+                        <p class="text-xs text-slate-500 mt-1">Cocok untuk konten harian simpel & rapi.</p>
+                        <div class="my-5 pb-5 border-b border-slate-100">
+                            <span class="font-display text-3xl font-extrabold text-slate-900">Rp 25.000</span>
+                            <span class="text-xs text-slate-500">/ video</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-7">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Cut-to-cut rapi & buang jeda kosong</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Teks judul pembuka + lagu tren</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Koreksi pencahayaan dasar</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Gratis 2x Revisi Minor</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="applyPackageCard('basic', '15s', 1)" class="w-full py-3 rounded-full bg-slate-900 hover:bg-neon-500 text-white text-xs font-bold transition-colors">
+                        Pilih Paket Basic
+                    </button>
+                </div>
+
+                <!-- Paket 2: Viral Hook & Subtitle (Popular) -->
+                <div class="relative bg-white rounded-3xl p-7 border-2 border-neon-500 shadow-neon flex flex-col justify-between reveal">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-neon-gradient text-white text-[11px] font-bold uppercase tracking-wider shadow">
+                        Paling Laris
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-neon-50 text-neon-600 text-xs font-bold mb-4">Viral Hook & Subtitle</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Retention & Affiliate Pro</h3>
+                        <p class="text-xs text-slate-500 mt-1">Maksimal untuk edukasi, review & jualan.</p>
+                        <div class="my-5 pb-5 border-b border-pink-100">
+                            <span class="font-display text-3xl font-extrabold text-neon-500">Rp 45.000</span>
+                            <span class="text-xs text-slate-500">/ video</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-7">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Hook visual & teks pancingan 3 detik awal</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Full Dynamic Subtitle per kata + SFX</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Zoom in/out dinamis & overlay B-Roll</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Gratis 3x Revisi + Export 1080p 60fps</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="applyPackageCard('hook', '30s', 1)" class="w-full py-3 rounded-full bg-neon-gradient text-white text-xs font-bold shadow-neon transition-all">
+                        Pilih Viral Hook
+                    </button>
+                </div>
+
+                <!-- Paket 3: Cinematic / Velocity -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-soft flex flex-col justify-between reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-neon-50 text-neon-600 text-xs font-bold mb-4">Cinematic / Velocity</span>
+                        <h3 class="font-display text-xl font-bold text-slate-900">Beat-Sync & Aesthetic</h3>
+                        <p class="text-xs text-slate-500 mt-1">Untuk fashion, travel, event & mini vlog.</p>
+                        <div class="my-5 pb-5 border-b border-slate-100">
+                            <span class="font-display text-3xl font-extrabold text-slate-900">Rp 65.000</span>
+                            <span class="text-xs text-slate-500">/ video</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-7">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Smooth Velocity, Speed Ramp & Beat Sync</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Custom Color Grading / Aesthetic LUTs</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Transisi kreatif & sound design berlapis</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                                <span>Gratis 4x Revisi + Export 4K Ready</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="applyPackageCard('velocity', '30s', 1)" class="w-full py-3 rounded-full bg-slate-900 hover:bg-neon-500 text-white text-xs font-bold transition-colors">
+                        Pilih Cinematic / Velocity
+                    </button>
+                </div>
+
+                <!-- Paket 4: Bundling Mingguan / Bulanan -->
+                <div class="bg-slate-900 text-white rounded-3xl p-7 border border-slate-800 shadow-xl flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-neon-500/20 text-neon-300 text-xs font-bold">Bundling Hemat</span>
+                            <span class="text-xs font-bold text-neon-400">Hemat s/d 20%</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Paket Mingguan / Bulanan</h3>
+                        <p class="text-xs text-slate-400 mt-1">Solusi stok konten rutin 7 hingga 30 video.</p>
+                        <div class="my-5 pb-5 border-b border-slate-800">
+                            <span class="font-display text-3xl font-extrabold text-white">Rp 270.000</span>
+                            <span class="text-xs text-slate-400">/ 7 video</span>
+                        </div>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300 mb-7">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-400 shrink-0 mt-0.5"></i>
+                                <span>Bebas mix gaya (Hook, Velocity, Vlog)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-400 shrink-0 mt-0.5"></i>
+                                <span>Konsistensi font & warna identitas brand</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-400 shrink-0 mt-0.5"></i>
+                                <span>Jadwal setor rutin setiap hari</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-4 h-4 text-neon-400 shrink-0 mt-0.5"></i>
+                                <span>Prioritas antrean & diskon otomatis</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="applyPackageCard('hook', '30s', 7)" class="w-full py-3 rounded-full bg-neon-gradient text-white text-xs font-bold shadow-neon transition-all">
+                        Hitung Paket Bundling
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KALKULATOR HARGA REAL-TIME & WHATSAPP CHECKOUT ==================== -->
+    <section id="kalkulator" class="py-20 lg:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-neon-500 font-bold text-xs uppercase tracking-[0.2em]">Simulasi Biaya Otomatis</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    Kalkulator Edit TikTok & Reels
+                </h2>
+                <p class="text-slate-600 mt-3">
+                    Sesuaikan tipe edit, durasi, dan jumlah video untuk melihat total biaya secara instan lalu kirim format order ke WhatsApp Zarre Creative.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Input (7 Cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-6 reveal">
+                    <!-- Nama / Akun -->
+                    <div>
+                        <label for="client-name" class="block text-sm font-bold text-slate-800 mb-2">Nama Anda / Username TikTok & IG</label>
+                        <input type="text" id="client-name" placeholder="Contoh: @zarre.id / Kak Nisa"
+                               class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-neon-500 transition-colors text-sm">
+                    </div>
+
+                    <!-- 1. Tipe Edit Video -->
+                    <div>
+                        <label for="edit-type" class="block text-sm font-bold text-slate-800 mb-2">1. Pilih Tipe Edit Video</label>
+                        <select id="edit-type" class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none focus:bg-white focus:border-neon-500 transition-colors text-sm font-medium">
+                            <option value="basic">Basic / Daily — Clean Cut & Backsound (Mulai Rp 25.000)</option>
+                            <option value="hook" selected>Viral Hook & Subtitles — Retention & Affiliate (Mulai Rp 45.000)</option>
+                            <option value="velocity">Velocity / Beat Sync — Transisi & Speed Ramp (Mulai Rp 60.000)</option>
+                            <option value="cinematic">Cinematic Mini Vlog — Color Grading & Sound Design (Mulai Rp 65.000)</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. Pilihan Durasi Video -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2.5">2. Pilih Durasi Akhir Video</label>
+                        <div class="grid grid-cols-3 gap-3" id="duration-selector">
+                            <button type="button" data-duration="15s" class="duration-btn py-3 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all">
+                                15 Detik
+                                <span class="block text-[11px] font-normal text-slate-400 mt-0.5">Harga Dasar</span>
+                            </button>
+                            <button type="button" data-duration="30s" class="duration-btn active py-3 px-4 rounded-2xl border-2 border-neon-500 bg-neon-50 text-neon-600 font-bold text-xs sm:text-sm transition-all">
+                                30 Detik
+                                <span class="block text-[11px] font-medium text-neon-500 mt-0.5">+Rp 10.000</span>
+                            </button>
+                            <button type="button" data-duration="60s" class="duration-btn py-3 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all">
+                                60 Detik+
+                                <span class="block text-[11px] font-normal text-slate-400 mt-0.5">+Rp 25.000</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Jumlah Video (Diskon Bundling Otomatis) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="video-qty" class="text-sm font-bold text-slate-800">3. Jumlah Video</label>
+                            <span id="qty-badge" class="px-3.5 py-1 rounded-full bg-neon-50 border border-neon-200 text-neon-600 font-bold text-xs">
+                                1 Video
+                            </span>
+                        </div>
+                        <input type="range" id="video-qty" min="1" max="30" value="1" class="w-full cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                            <span>1 Video</span>
+                            <span class="text-neon-600 font-medium">5–13 Video (Diskon 10%)</span>
+                            <span class="text-neon-600 font-bold">14–30 Video (Diskon 15%)</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Opsi Express -->
+                    <div>
+                        <label class="flex items-center justify-between p-4 rounded-2xl bg-neon-50/50 border border-neon-200 cursor-pointer hover:bg-neon-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="addon-express" class="w-4 h-4 accent-neon-500 rounded">
+                                <div>
+                                    <span class="text-sm font-bold text-slate-900 block">Prioritas Express (&lt; 24 Jam)</span>
+                                    <span class="text-xs text-slate-500">Video langsung diproses lebih dulu di antrean utama</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-neon-600 bg-white px-3 py-1 rounded-full border border-neon-200">+Rp 25.000</span>
+                        </label>
+                    </div>
+
+                    <!-- 5. Referensi / Link Bahan -->
+                    <div>
+                        <label for="order-notes" class="block text-sm font-bold text-slate-800 mb-2">Catatan Konsep / Link Google Drive Bahan (Opsional)</label>
+                        <textarea id="order-notes" rows="3" placeholder="Tulis referensi sound TikTok, gaya teks, atau tempel link folder Google Drive berisi video mentah Anda..."
+                                  class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-neon-500 transition-colors text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Summary Card (5 Cols) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border-2 border-neon-200 shadow-neon sticky top-28 reveal">
+                    <div class="inline-flex items-center gap-2 text-neon-500 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Ringkasan Pesanan</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-extrabold text-slate-900 mb-6">Zarre Creative Studio</h3>
+
+                    <div class="space-y-3 text-sm border-b border-slate-100 pb-5 mb-5">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Tipe Edit:</span>
+                            <span id="sum-type" class="font-bold text-slate-900 text-right">Viral Hook & Subtitles</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Durasi Video:</span>
+                            <span id="sum-duration" class="font-bold text-slate-900">30 Detik</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Harga Satuan:</span>
+                            <span id="sum-unit-price" class="font-bold text-slate-900">Rp 55.000</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Jumlah Video:</span>
+                            <span id="sum-qty" class="font-bold text-slate-900">1 Video</span>
+                        </div>
+                        <div id="sum-discount-row" class="hidden flex justify-between text-neon-600 font-semibold">
+                            <span id="sum-discount-label">Diskon Bundling:</span>
+                            <span id="sum-discount">-Rp 0</span>
+                        </div>
+                        <div id="sum-express-row" class="hidden flex justify-between text-slate-700 font-semibold">
+                            <span>Biaya Express (&lt; 24 Jam):</span>
+                            <span class="text-neon-600">+Rp 25.000</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Estimasi Pengerjaan:</span>
+                            <span id="sum-eta" class="font-bold text-slate-900">1 - 2 Hari Kerja</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="text-xs font-medium text-slate-500 block">Total Estimasi Biaya</span>
+                        <div id="total-price" class="font-display text-3xl sm:text-4xl font-extrabold text-neon-gradient mt-1">
+                            Rp 55.000
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1.5">
+                            Pembayaran fleksibel (DP 50% atau Lunas) via QRIS / Transfer Bank.
+                        </p>
+                    </div>
+
+                    <!-- WhatsApp Direct Button -->
+                    <button type="button" onclick="sendToWhatsApp()"
+                            class="w-full py-4 px-6 rounded-full bg-neon-gradient text-white font-bold text-sm sm:text-base shadow-neon hover:shadow-neon-lg transition-all flex items-center justify-center gap-2.5 active:scale-95">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Kirim Pesanan ke WhatsApp</span>
+                    </button>
+
+                    <button type="button" onclick="copyOrderText()"
+                            class="w-full mt-3 py-2.5 px-4 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Rincian Pesanan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CARA ORDER & FAQ ==================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-slate-50/70 border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Alur Singkat -->
+            <div class="grid sm:grid-cols-3 gap-6 mb-20 reveal">
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft">
+                    <span class="inline-flex w-9 h-9 rounded-full bg-neon-50 text-neon-600 font-display font-extrabold text-sm items-center justify-center mb-3">01</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Kirim Brief & Link Drive</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Klik tombol WhatsApp di atas, lalu bagikan link Google Drive rekaman mentah beserta referensi video yang Anda inginkan.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft">
+                    <span class="inline-flex w-9 h-9 rounded-full bg-neon-50 text-neon-600 font-display font-extrabold text-sm items-center justify-center mb-3">02</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Editing & Preview Revisi</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Tim Zarre Creative memproses video Anda dan mengirimkan preview untuk pengecekan subtitle, beat, maupun warna.</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft">
+                    <span class="inline-flex w-9 h-9 rounded-full bg-neon-50 text-neon-600 font-display font-extrabold text-sm items-center justify-center mb-3">03</span>
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-1">Terima File HD Siap Upload</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Setelah disetujui, file final rasio 9:16 tanpa watermark dikirim dalam resolusi tajam siap unggah ke TikTok & Reels.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="text-center mb-10">
+                    <span class="text-neon-500 font-bold text-xs uppercase tracking-[0.2em]">Tanya Jawab</span>
+                    <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-2">Pertanyaan yang Sering Diajukan</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-neon-500 transition-colors">
+                            <span>Bagaimana cara mengirim video mentah agar tidak pecah/kompres?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Unggah klip mentah Anda ke <strong>Google Drive</strong> (ubah akses link menjadi "Siapa saja yang memiliki link") atau kirim via fitur <strong>Dokumen</strong> di WhatsApp/Telegram agar bitrate dan ketajaman video tetap 100% asli.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-neon-500 transition-colors">
+                            <span>Apakah bisa request lagu atau tren TikTok tertentu?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Tentu bisa. Anda cukup mengirimkan link video TikTok atau Instagram Reels yang menjadi referensi gaya/sound, dan editor kami akan menyesuaikan ritme potongan dengan audio tersebut.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-neon-500 transition-colors">
+                            <span>Berapa lama proses pengerjaan normal dan paket Express?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Pengerjaan reguler memakan waktu <strong>1 hingga 2 hari kerja</strong> sesuai antrean. Jika membutuhkan video tayang hari itu juga, silakan centang opsi <strong>Prioritas Express (&lt; 24 Jam)</strong> di kalkulator.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-neon-500 transition-colors">
+                            <span>Apakah boleh revisi jika ada bagian teks atau potongan yang kurang pas?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            Boleh. Setiap paket sudah termasuk kuota revisi gratis (2x hingga 4x revisi minor) meliputi perbaikan typo subtitle, pergantian klip tertentu, atau penyesuaian volume musik latar.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-100">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-neon-gradient flex items-center justify-center shadow-neon">
+                            <span class="font-display font-extrabold text-white text-lg">Z</span>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-slate-900">
+                            Zarre <span class="text-neon-500">Creative</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-sm">
+                        Studio editing video vertikal khusus kreator TikTok, Instagram Reels, dan brand yang ingin tampil standout dengan visual bersih dan modern.
+                    </p>
+                </div>
+
+                <!-- Menu -->
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 mb-4 text-sm uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#layanan" class="hover:text-neon-500 transition-colors">Katalog Layanan</a></li>
+                        <li><a href="#portofolio" class="hover:text-neon-500 transition-colors">Portofolio Vertikal 9:16</a></li>
+                        <li><a href="#paket" class="hover:text-neon-500 transition-colors">Paket & Bundling</a></li>
+                        <li><a href="#kalkulator" class="hover:text-neon-500 transition-colors">Kalkulator Harga</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="font-display font-bold text-slate-900 mb-4 text-sm uppercase tracking-wider">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-neon-500 shrink-0"></i>
+                            <a href="https://wa.me/6285707234604" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 hover:text-neon-500 transition-colors">
+                                WhatsApp: 0857-0723-4604
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-neon-500 shrink-0"></i>
+                            <span>Senin – Minggu: 09.00 – 22.00 WIB</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Zarre Creative. Seluruh Hak Cipta Dilindungi.</p>
+                <p>Minimalis • Estetik • Siap FYP</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PREVIEW PORTOFOLIO 9:16 ==================== -->
+    <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white max-w-2xl w-full rounded-3xl overflow-hidden border border-slate-200 shadow-2xl grid sm:grid-cols-12">
+            <div class="sm:col-span-5 bg-slate-100 aspect-[9/16] sm:aspect-auto relative">
+                <img id="modal-img" src="" alt="Preview Portofolio" class="w-full h-full object-cover">
+            </div>
+            <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="modal-category" class="px-3 py-1 rounded-full bg-neon-50 text-neon-600 text-xs font-bold">Kategori</span>
+                        <button onclick="closePreviewModal()" aria-label="Tutup" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-neon-50 text-slate-600 hover:text-neon-500 flex items-center justify-center transition-colors">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <h3 id="modal-title" class="font-display text-2xl font-extrabold text-slate-900 mb-3">Judul Video</h3>
+                    <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6">Deskripsi detail.</p>
+                </div>
+                <div class="space-y-2.5">
+                    <button id="modal-order-btn" class="w-full py-3.5 rounded-full bg-neon-gradient text-white text-sm font-bold shadow-neon transition-all">
+                        Pesan Gaya Edit Ini
+                    </button>
+                    <button onclick="closePreviewModal()" class="w-full py-2.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 text-xs font-semibold">
+                        Tutup Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-neon-500/40">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-neon-400 shrink-0"></i>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // Nomor WhatsApp Zarre Creative (085707234604 -> 6285707234604)
+        const ZARRE_WA_NUMBER = "6285707234604";
+
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // 2. Interactive 9:16 Hero Comparison Slider
+        const comparisonContainer = document.getElementById('hero-comparison');
+        const afterLayer = document.getElementById('hero-after-layer');
+        const sliderLine = document.getElementById('hero-slider-line');
+        const sliderHandle = document.getElementById('hero-slider-handle');
+        let isDragging = false;
+
+        function updateSlider(clientX) {
+            const rect = comparisonContainer.getBoundingClientRect();
+            let pos = Math.max(0, Math.min(clientX - rect.left, rect.width));
+            const pct = (pos / rect.width) * 100;
+            afterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+            sliderLine.style.left = `${pct}%`;
+            sliderHandle.style.left = `${pct}%`;
+        }
+
+        comparisonContainer.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+
+        comparisonContainer.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => isDragging = false);
+        comparisonContainer.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+
+        // 3. Portfolio Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-neon-gradient', 'text-white', 'shadow-neon');
+                    b.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                btn.classList.add('active', 'bg-neon-gradient', 'text-white', 'shadow-neon');
+                btn.classList.remove('bg-slate-100', 'text-slate-600');
+
+                const filter = btn.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. Portfolio Modal Preview
+        const modal = document.getElementById('portfolio-modal');
+        function openPreviewModal(title, category, imgUrl, desc, presetType) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-img').src = imgUrl;
+            document.getElementById('modal-desc').textContent = desc;
+
+            const orderBtn = document.getElementById('modal-order-btn');
+            orderBtn.onclick = () => {
+                closePreviewModal();
+                selectPresetAndScroll(presetType, '30s');
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closePreviewModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        modal.addEventListener('click', (e) => { if (e.target === modal) closePreviewModal(); });
+
+        // 5. Real-Time TikTok & Reels Price Calculator
+        const baseRates = {
+            basic: { name: 'Basic / Daily (Clean Cut)', price: 25000 },
+            hook: { name: 'Viral Hook & Subtitles', price: 45000 },
+            velocity: { name: 'Velocity / Beat Sync', price: 60000 },
+            cinematic: { name: 'Cinematic Mini Vlog', price: 65000 }
+        };
+
+        const durationAddons = {
+            '15s': { label: '15 Detik', extra: 0 },
+            '30s': { label: '30 Detik', extra: 10000 },
+            '60s': { label: '60 Detik+', extra: 25000 }
+        };
+
+        let selectedDuration = '30s';
+        const editTypeEl = document.getElementById('edit-type');
+        const qtyRangeEl = document.getElementById('video-qty');
+        const expressCheckEl = document.getElementById('addon-express');
+        const durationBtns = document.querySelectorAll('.duration-btn');
+
+        function formatIDR(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function calculateTotal() {
+            const typeKey = editTypeEl.value;
+            const typeObj = baseRates[typeKey];
+            const durObj = durationAddons[selectedDuration];
+            const qty = parseInt(qtyRangeEl.value, 10);
+            const isExpress = expressCheckEl.checked;
+
+            document.getElementById('qty-badge').textContent = `${qty} Video`;
+
+            const unitPrice = typeObj.price + durObj.extra;
+            const subtotal = unitPrice * qty;
+
+            // Diskon bundling otomatis
+            let discountPct = 0;
+            if (qty >= 14) {
+                discountPct = 0.15;
+            } else if (qty >= 5) {
+                discountPct = 0.10;
+            }
+            const discountAmount = Math.round(subtotal * discountPct);
+            const expressFee = isExpress ? 25000 : 0;
+            const grandTotal = subtotal - discountAmount + expressFee;
+
+            // Update Summary UI
+            document.getElementById('sum-type').textContent = typeObj.name;
+            document.getElementById('sum-duration').textContent = durObj.label;
+            document.getElementById('sum-unit-price').textContent = formatIDR(unitPrice);
+            document.getElementById('sum-qty').textContent = `${qty} Video`;
+
+            const discRow = document.getElementById('sum-discount-row');
+            if (discountAmount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('sum-discount-label').textContent = `Diskon Bundling (${Math.round(discountPct * 100)}%):`;
+                document.getElementById('sum-discount').textContent = `-${formatIDR(discountAmount)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+
+            const expRow = document.getElementById('sum-express-row');
+            if (isExpress) {
+                expRow.classList.remove('hidden');
+            } else {
+                expRow.classList.add('hidden');
+            }
+
+            const etaEl = document.getElementById('sum-eta');
+            if (isExpress) {
+                etaEl.textContent = 'Prioritas < 24 Jam';
+                etaEl.classList.add('text-neon-500');
+            } else if (qty >= 7) {
+                etaEl.textContent = 'Bertahap / Sesuai Jadwal';
+                etaEl.classList.remove('text-neon-500');
+            } else {
+                etaEl.textContent = '1 - 2 Hari Kerja';
+                etaEl.classList.remove('text-neon-500');
+            }
+
+            document.getElementById('total-price').textContent = formatIDR(grandTotal);
+
+            return {
+                typeName: typeObj.name,
+                durationLabel: durObj.label,
+                qty,
+                discountAmount,
+                isExpress,
+                eta: etaEl.textContent,
+                grandTotal
+            };
+        }
+
+        // Event Listeners Kalkulator
+        durationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                durationBtns.forEach(b => {
+                    b.classList.remove('active', 'border-2', 'border-neon-500', 'bg-neon-50', 'text-neon-600', 'font-bold');
+                    b.classList.add('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700', 'font-semibold');
+                    b.querySelector('span').classList.remove('text-neon-500', 'font-medium');
+                    b.querySelector('span').classList.add('text-slate-400', 'font-normal');
+                });
+                btn.classList.add('active', 'border-2', 'border-neon-500', 'bg-neon-50', 'text-neon-600', 'font-bold');
+                btn.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700', 'font-semibold');
+                btn.querySelector('span').classList.add('text-neon-500', 'font-medium');
+                btn.querySelector('span').classList.remove('text-slate-400', 'font-normal');
+
+                selectedDuration = btn.getAttribute('data-duration');
+                calculateTotal();
+            });
+        });
+
+        editTypeEl.addEventListener('change', calculateTotal);
+        qtyRangeEl.addEventListener('input', calculateTotal);
+        expressCheckEl.addEventListener('change', calculateTotal);
+
+        function selectPresetAndScroll(type, duration) {
+            editTypeEl.value = type;
+            const durBtn = document.querySelector(`.duration-btn[data-duration="${duration}"]`);
+            if (durBtn) durBtn.click();
+            document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function applyPackageCard(type, duration, qty) {
+            editTypeEl.value = type;
+            qtyRangeEl.value = qty;
+            const durBtn = document.querySelector(`.duration-btn[data-duration="${duration}"]`);
+            if (durBtn) durBtn.click();
+            calculateTotal();
+            document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+            showToast('Paket diterapkan ke kalkulator!');
+        }
+
+        // Format Order WhatsApp -> 6285707234604
+        function buildWhatsAppOrderText() {
+            const data = calculateTotal();
+            const client = document.getElementById('client-name').value.trim() || 'Kak';
+            const notes = document.getElementById('order-notes').value.trim() || '-';
+
+            return `Halo *Zarre Creative*, saya ingin order jasa edit video TikTok/Reels:\n\n` +
+                   `• *Nama / Akun:* ${client}\n` +
+                   `• *Tipe Edit:* ${data.typeName}\n` +
+                   `• *Durasi:* ${data.durationLabel}\n` +
+                   `• *Jumlah:* ${data.qty} Video\n` +
+                   `• *Layanan Express:* ${data.isExpress ? 'Ya (< 24 Jam)' : 'Reguler'}\n` +
+                   `• *Estimasi Selesai:* ${data.eta}\n` +
+                   `• *Total Estimasi:* *${formatIDR(data.grandTotal)}*\n\n` +
+                   `*Catatan / Link Bahan:*\n${notes}\n\n` +
+                   `Mohon info antrean dan metode pembayarannya ya. Terima kasih!`;
+        }
+
+        function sendToWhatsApp() {
+            const text = encodeURIComponent(buildWhatsAppOrderText());
+            window.open(`https://wa.me/${ZARRE_WA_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyOrderText() {
+            const el = document.createElement('textarea');
+            el.value = buildWhatsAppOrderText();
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Rincian pesanan berhasil disalin!');
+        }
+
+        // 6. FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('svg');
+                const isOpen = !content.classList.contains('hidden');
+
+                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('.faq-trigger svg').forEach(i => i.classList.remove('rotate-180'));
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // 7. Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // 8. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Kalkulasi awal saat halaman dimuat
+        calculateTotal();
+    </script>
+</body>
+</html>
